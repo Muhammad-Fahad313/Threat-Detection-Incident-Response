@@ -5,3 +5,5 @@ venv/
 .env
 .vscode/
 .pytest_cache/
+
+.pytest_cache/
