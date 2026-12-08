@@ -1,0 +1,27 @@
+title: Brute Force Followed by Successful Login From New Country
+id: rule-001
+status: experimental
+description: Detects many failed sign-ins for one user from one IP, followed by a successful sign-in from that same IP in a country the user has not used before.
+author: Fahad
+date: 2026-12-08
+tags:
+  - attack.credential_access
+  - attack.t1110
+  - attack.t1078.004
+logsource:
+  product: cloud
+  service: signin
+detection:
+  failed_login:
+    eventName: ConsoleLogin
+    outcome: Failure
+  success_login:
+    eventName: ConsoleLogin
+    outcome: Success
+  condition: failed_login count >= 10 within 10 minutes by user and sourceIPAddress, then success_login from same IP, and geo.country not in user baseline
+  params:
+    failure_threshold: 10
+    window_minutes: 10
+falsepositives:
+  - User travelling abroad who mistyped their password many times
+level: high

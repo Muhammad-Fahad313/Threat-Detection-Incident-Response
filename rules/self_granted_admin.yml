@@ -1,0 +1,21 @@
+title: User Grants Themselves Administrator Access
+id: rule-002
+status: experimental
+description: Detects an IAM policy attachment that gives administrator rights where the user doing the action and the user receiving the policy are the same person.
+author: Fahad
+date: 2026-12-08
+tags:
+  - attack.privilege_escalation
+  - attack.t1098.003
+logsource:
+  product: cloud
+  service: iam
+detection:
+  selection:
+    eventName: AttachUserPolicy
+    outcome: Success
+    policyArn|endswith: AdministratorAccess
+  condition: selection and userIdentity.userName == requestParameters.userName
+falsepositives:
+  - Admin setting up their own account during onboarding
+level: critical

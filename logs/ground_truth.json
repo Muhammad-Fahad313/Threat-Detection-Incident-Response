@@ -1,0 +1,9 @@
+{
+  "attack_1_bruteforce": "john.smith, day 2 around 22:40 UTC, from RU",
+  "attack_2_privilege_escalation": "dev.intern, day 4 around 11:05 UTC",
+  "attack_3_exfiltration": "maria.lopez, day 5 around 03:12 UTC, to NL",
+  "benign_lookalikes": [
+    "sara.admin ReadOnly grant",
+    "data.analyst 900MB download"
+  ]
+}

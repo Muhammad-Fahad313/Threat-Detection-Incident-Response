@@ -1,0 +1,52 @@
+[
+  {
+    "rule_id": "rule-001",
+    "title": "Brute Force Followed by Successful Login From New Country",
+    "severity": "high",
+    "mitre": [
+      "attack.t1110",
+      "attack.t1078.004"
+    ],
+    "user": "john.smith",
+    "time": "2026-12-02T22:44:33Z",
+    "details": {
+      "failed_attempts": 12,
+      "source_ip": "198.51.100.77",
+      "new_country": "RU",
+      "usual_countries": [
+        "US"
+      ]
+    }
+  },
+  {
+    "rule_id": "rule-003",
+    "title": "Large Storage Download During Off Hours",
+    "severity": "high",
+    "mitre": [
+      "attack.t1530"
+    ],
+    "user": "maria.lopez",
+    "time": "2026-12-05T03:12:23Z",
+    "details": {
+      "total_gb": 4.85,
+      "files_downloaded": 40,
+      "source_ip": "192.0.2.55",
+      "country": "NL",
+      "bucket": "finance-records"
+    }
+  },
+  {
+    "rule_id": "rule-002",
+    "title": "User Grants Themselves Administrator Access",
+    "severity": "critical",
+    "mitre": [
+      "attack.t1098.003"
+    ],
+    "user": "dev.intern",
+    "time": "2026-12-04T11:05:00Z",
+    "details": {
+      "policy": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "source_ip": "203.0.113.12"
+    }
+  }
+]

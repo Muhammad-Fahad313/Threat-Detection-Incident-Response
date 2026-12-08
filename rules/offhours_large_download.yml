@@ -1,0 +1,24 @@
+title: Large Storage Download During Off Hours
+id: rule-003
+status: experimental
+description: Detects a large total volume of data downloaded from storage by one user in a short window outside normal working hours.
+author: Fahad
+date: 2026-12-08
+tags:
+  - attack.collection
+  - attack.t1530
+logsource:
+  product: cloud
+  service: s3
+detection:
+  selection:
+    eventName: GetObject
+  offhours:
+    hour_utc: 0-5 or 22-23
+  condition: selection and offhours and sum(bytesTransferred) by user >= 1000000000 within 1 hour
+  params:
+    bytes_threshold: 500000000
+    window_minutes: 60
+falsepositives:
+  - Scheduled backup or data migration job
+level: high
